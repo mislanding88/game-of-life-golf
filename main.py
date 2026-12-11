@@ -1,7 +1,5 @@
 import os
-s = open('/input/' + os.listdir('/input')[0]).read().split()
-R, C, T = map(int, s[:3])
-g = [''] + s[3:]
-for _ in range(T):
-    g[1:] = [''.join('.....###..........'[2 * sum(('.' + r).count('#', x, x + 3) for r in g[y:y + 3]) - (g[y + 1][x] == '#')] for x in range(C)) for y in range(R)]
-open('/output/' + os.listdir('/input')[0][:-2] + 'out', 'w').write('\n'.join(g[1:]))
+out, = os.listdir('/input')
+number, number, number, *rows = open('/input/' + out).read().split()
+for row in range(int(number)): rows = [''.join(f"...#{value}....."[sum(row.count('#', key - bool(key), key + 2) for row in rows[number - bool(number): number + 2])] for key, value in enumerate(line)) for number, line in enumerate(rows)]
+open('/output/' + out[:-2] + 'out', 'w').write('\n'.join(rows))
